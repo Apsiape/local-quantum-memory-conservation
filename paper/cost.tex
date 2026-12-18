@@ -1,0 +1,67 @@
+\section{What an informative invariant computes}\label{price}
+
+There are two different reductions. The first begins with an arbitrary conserved vector and installs one program at a time. The second starts with the projection of a particular signal and bounds the total probability of programs still to halt.
+
+\subsection{One program at a time}
+In an ordinary tracial space consider a fixed vector with nonzero overlap with a signal word. By Lemma~\ref{drive} contract all other layers and rows against their original finite tests. The row equations remain fixed, and partial inner products against local tests preserve both kinds of computability. Undo the readout exchange. All terms involving fillers pair to zero. In the virtual signs of Section~\ref{material} the remaining test is $\id_{H_S}\chi$, where $H_S=\bigcap_{i\in S}H_i$ for a nonempty finite set $S$ and $\chi$ is a product of nontrivial sign characters there. Translate one pivot to zero. Taking an oriented real or imaginary component gives a real invariant $g$ with
+\[
+                  \int_{H_S}\chi g\,\dd\mu>d>0 ,
+                  \qquad \norm{g}_2\le B ,
+\]
+where $\mu$ is the row product law, including virtual signs. The rational $d$ and integer $B$ may be fixed for this vector. The reduction need not detect nonzero overlap uniformly.
+
+For an ordinary program $j$, choose a radius $l$ containing $S$ with enough ordinary holes on the two flanks for its tape and unpacking except on a set of probability below $(d/(4B))^2$. Binomial tails give an effective choice. Let $A_j$ be the good part of $H_S$. Its overlap exceeds $3d/4$ by Cauchy--Schwarz. Bring the holes in by a deterministic sign-independent choice of slides preserving the pivot and its reference cut. Unpack and write the finite preparation of format 2, calling this map $W_j$. It is a local substitution, not required to be a move of the dynamics. Its pushforward of the restricted measure has a computable density bound $M_j$, for instance the number of microscopic blocks in the window with signs included. This bound is independent of running time.
+
+If $j$ halts at step $t$, Lemma~\ref{realize} relates $W_j x$ to the original $x$ with its pivot signs flipped according to the $t$-th left reference pair $e$. Nonsingularity suffices for applying the almost-sure equations there. Changing the two fair pivot signs gives
+\begin{equation}\label{pivot}
+ \int_{A_j}\chi g\,\dd\mu
+     =\int_{A_j}\chi(x)\chi_0(e)g(W_jx)\,\dd\mu(x),
+\end{equation}
+where $\chi_0(e)$ is the multiplier on the pivot character.
+
+\paragraph{Strong names.}
+Find a finite $G$ with $\sqrt{M_j}\norm{g-G}_2<d/4$. If $t$ exceeds both its radius and $l+2$, the selected left reference lies outside both windows since each site holds at most one. Its value is fair even with its location fixed, and the preparation does not inspect it. The right side with $G$ substituted is zero. The substitution error is below $d/4$, contradicting the left side. Simulating through this computable deadline relative to the name decides $j$.
+
+\paragraph{Weak names.}
+Instead use format 3 with a coordinate where the pivot character is odd. With the corresponding preparation and good set form
+\[
+                     L_j=\int_{A_j}\chi(x)g(W_jx)\,\dd\mu(x).
+\]
+The signed pushforward is a rational cylinder density, so weak data compute $L_j$. If $\varphi_j(j)=v$ is a bit, $L_j=(-1)^v\int_{A_j}\chi g\,\dd\mu$. Approximating within $d/4$ and returning one on a positive estimate and zero otherwise would give a total binary function differing from every defined diagonal bit. A computable such function contradicts its own index. Hence the closed span of weakly computable invariants misses the signal.
+
+\subsection{The probability of late halts}
+Use the one-cell start of format 1. Let $H_*$ specify the four consecutive symbols $\square\,\square\,\bar A\,\square$ with the packed anchor at zero, and $h_*=\Pr(H_*)=h(2725\alpha/8192)^3>0$. For a set $D_0$ of right inputs of probability $p$, put
+\[
+ f_{D_0}=\id_{H_*}\id_{\{\text{right input}\in D_0\}}\chi_0 ,
+\]
+now writing $\chi_0$ for the character of the tag itself. Let $F$ be the corresponding physical Pauli at zero. Choose $R$ with $5\rho^R\le h_*/2$.
+
+\begin{lem}\label{visit}
+For the layer projection,
+\begin{equation}\label{linear}
+ \ip{f_{D_0}}{PF}\ \ge\ \norm{P f_{D_0}}_2^2\
+       \ge\gamma p,\qquad \gamma=\frac{h_*^2}{4(2R+1)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+In an average over $n$ dates let $w_i$ be the fraction counted by $f_{D_0}$ at zero with tag initially at $i$. Condition on classical histories without the virtual signs. Each visiting tag has the same sign character, including its initial frame factor, at all counted visits. Distinct tags give zero cross terms. Thus the squared norm of the average is $\sum_i \E w_i^2$. Pairing with the average of $F$ can only add positive same-tag terms, as the other packed visits have the same character and fillers contribute zero.
+
+By \eqref{displace} backwards, $\sum_{|i|\le R}\E w_i\ge h_*p/2$. Any contributing tag was eligible initially, so $\sum_{|i|\le R}\Pr(w_i>0)\le(2R+1)p$. Applying Cauchy--Schwarz to $w_i$ and $\id_{\{w_i>0\}}$ over these sites and configurations gives the linear bound. Take the mean ergodic limit. The case $p=0$ is immediate.
+\end{proof}
+
+Write $t_M$ for the simulated halting time and set $D_0=\{m<t_M<\infty\}$, $m\ge2$. The local tape substitution on $H_*$ has a fixed density bound $M_0$. Apply \eqref{pivot} to $PF$ on $H_*\cap\{\text{right input}\in D_0\}$. Condition on the right stream, which sets the halting time while leaving the distant left value fair. The integral with any local approximant $G$ of radius $m$ on the right is zero. For a general tracial approximant first contract to the row matter and dephase the labels, operations that increase neither error nor radius in the pre-exchange coordinates. Lemma~\ref{visit} and Cauchy--Schwarz on a set of mass $h_*p$ give
+\[
+       \gamma p\le\sqrt{h_*p M_0}\,\norm{PF-G}_2 .
+\]
+Consequently
+\begin{equation}\label{tail}
+ \Pr(m<t_M<\infty)\le C\norm{PF-G}_2^2,\qquad C=h_*M_0/\gamma^2 .
+\end{equation}
+A quadratic lower bound in $p$ in \eqref{linear} would have lost the precision needed here.
+
+\subsection{Incompressible prefixes}
+Equation~\eqref{mean} gives right enumerability of $c$ and a strong name for $PF$ from $K$. If $c$ were computable the same formula would give a computable name, impossible by the single-program argument. In particular its binary expansion is unambiguous.
+
+Given the length-$n$ prefix with truncation $l_n$, search for an average of $F$ of squared norm below $l_n+2^{1-n}$. Its norm is rational and the search terminates. Use its light-cone radius $m\ge2$ in \eqref{tail}. The remaining halting probability is below $2C\,2^{-n}$. Choose an integer $b_0$ with $2^{b_0}>2C$. Even one late code of length at most $n-b_0$ would violate the bound. Run all binary inputs through that length for $m$ steps, counting only exact consumption at termination and rejecting attempted reads past the supplied end. This settles their halting and gives the first string in length-lexicographic order omitted by all their outputs.
+
+That string has prefix-free complexity greater than $n-b_0$. It is obtained by a fixed partial algorithm from the prefix, whose length supplies $n$. Optimality gives prefix complexity at least $n-O(1)$ for the prefix itself. This uses the halting-probability argument of Chaitin \cite{chaitin}. For its relativization see Downey et al.~\cite{downey}. To see directly why it implies \ML\ randomness, a uniformly effective open test of measure at most $2^{-2k}$ at level $2k$ can be enumerated there as disjoint cylinders. Request descriptions of length $s-k$ for each defining string of length $s$. The combined Kraft sum is at most $\sum_{k\ge1}2^{-k}$, so effective prefix coding would compress prefixes of a point in every level by unbounded amounts. This proves Proposition~\ref{row}, including the degree, and completes Theorem~\ref{A}.

@@ -1,0 +1,80 @@
+{
+  "engines": [
+    "integer elimination of both commutators",
+    "transported block matrix units and their span"
+  ],
+  "scope": "One pair of classical labels with two qubits, including b=0 as negative control",
+  "cases": [
+    {
+      "a_b_d": [
+        0,
+        1,
+        1
+      ],
+      "orientations_and_frames": 8,
+      "projected_matrix_units": 512,
+      "dimension": 16
+    },
+    {
+      "a_b_d": [
+        3,
+        4,
+        5
+      ],
+      "orientations_and_frames": 8,
+      "projected_matrix_units": 512,
+      "dimension": 16
+    },
+    {
+      "a_b_d": [
+        4,
+        -3,
+        5
+      ],
+      "orientations_and_frames": 8,
+      "projected_matrix_units": 512,
+      "dimension": 16
+    },
+    {
+      "a_b_d": [
+        -5,
+        12,
+        13
+      ],
+      "orientations_and_frames": 8,
+      "projected_matrix_units": 512,
+      "dimension": 16
+    },
+    {
+      "a_b_d": [
+        20,
+        21,
+        29
+      ],
+      "orientations_and_frames": 8,
+      "projected_matrix_units": 512,
+      "dimension": 16
+    },
+    {
+      "a_b_d": [
+        39999,
+        400,
+        40001
+      ],
+      "orientations_and_frames": 8,
+      "projected_matrix_units": 512,
+      "dimension": 16
+    },
+    {
+      "a_b_d": [
+        1,
+        0,
+        1
+      ],
+      "orientations_and_frames": 8,
+      "projected_matrix_units": 0,
+      "dimension": 32
+    }
+  ],
+  "agreed": true
+}

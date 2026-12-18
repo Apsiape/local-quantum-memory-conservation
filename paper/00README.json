@@ -1,0 +1,236 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "SHA256SUMS",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/addresses.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/alignment.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/audit.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/audit_results.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check_compiler.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check_graph.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/coherent.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/collisions.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/compiler_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/crossings.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/excursions.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/addresses.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/alignment.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/check_compiler.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/check_graph.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/coherent.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/collisions.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/crossings.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/excursions.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/joint.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/line_sums.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/overlap.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/pair_check.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/periodic.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/qubits.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/resolvent.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/rings.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/routing.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/signs.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/symbols.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/transverse.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/generate.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/graph_kernel.cpp",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/guards.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/joint.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lift.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/line_sums.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/machine.tsv",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/onsite.tsv",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/overlap.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/pair_check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/paths.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/periodic.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/qubits.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/replay.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/resolvent.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/rings.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/routing.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/rules.tsv",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/signs.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/symbols.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/transverse.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/windows.js",
+      "usage": "ignore"
+    }
+  ]
+}

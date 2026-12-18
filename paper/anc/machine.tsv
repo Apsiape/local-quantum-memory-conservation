@@ -1,0 +1,88 @@
+load	push	T	1	bit
+bit	read	+	lo	lo	hi	hi
+lo	push	T	1	lobit
+lobit	read	+	add0	add0	add1	add1
+hi	push	T	1	hibit
+hibit	read	+	mark	mark	rewind	rewind
+add0	push	Q	0	load
+add1	push	Q	1	load
+mark	push	Q	#	load
+rewind	pop	Q	seek	put0	put1	put2
+put0	push	P	0	rewind
+put1	push	P	1	rewind
+put2	push	P	#	rewind
+seek	pop	P	dead	seek0save	seek1save	seek2save
+seek0save	push	Q	0	seek
+seek1save	push	Q	1	seek
+seek2save	push	Q	#	index
+index	pop	J	tick	dead	seek	dead
+tick	push	T	1	op
+op	pop	P	dead	op0save	op1save	op2save
+op0save	push	Q	0	op0
+op1save	push	Q	1	op1
+op2save	push	Q	#	dead
+op0	pop	P	dead	op00save	op01save	op02save
+op00save	push	Q	0	op00
+op01save	push	Q	1	op01
+op02save	push	Q	#	dead
+op1	pop	P	dead	op10save	op11save	op12save
+op10save	push	Q	0	op10
+op11save	push	Q	1	op11
+op12save	push	Q	#	dead
+op00	pop	P	dead	op000save	op001save	op002save
+op000save	push	Q	0	op000
+op001save	push	Q	1	op001
+op002save	push	Q	#	dead
+op01	pop	P	dead	op010save	op011save	op012save
+op010save	push	Q	0	op010
+op011save	push	Q	1	op011
+op012save	push	Q	#	dead
+op10	pop	P	dead	op100save	op101save	op102save
+op100save	push	Q	0	op100
+op101save	push	Q	1	op101
+op102save	push	Q	#	dead
+op11	pop	P	dead	op110save	op111save	op112save
+op110save	push	Q	0	op110
+op111save	push	Q	1	op111
+op112save	push	Q	#	dead
+op000	push	X	0	target
+op001	push	X	1	target
+op100	pop	X	target	target	skip	dead
+op010	push	Y	0	target
+op011	push	Y	1	target
+op101	pop	Y	target	target	skip	dead
+op110	mode	input	dead	dead	dead
+input	read	+	target	target	skip	skip
+skip	pop	P	dead	skip0save	skip1save	skip2save
+skip0save	push	Q	0	target
+skip1save	push	Q	1	skip
+skip2save	push	Q	#	dead
+target	pop	P	dead	target0save	target1save	target2save
+target0save	push	Q	0	rewind
+target1save	push	Q	1	more
+target2save	push	Q	#	dead
+more	push	J	1	target
+op111	mode	reset	reset	outX	outZ
+outX	pop	X	end00	end00	end10	dead
+outZ	pop	X	end00	end00	end01	dead
+reset	test	count	back	dead
+back	read	-	reset	reset	reset	reset
+count	pop	T	dead	dead	sample	dead
+sample	read	-	last00	last01	last10	last11
+last00	pop	T	restore00	dead	sample	dead
+restore00	test	end00	dead	right00
+right00	read	+	restore00	restore00	restore00	restore00
+end00	finish	00
+last01	pop	T	restore01	dead	sample	dead
+restore01	test	end01	dead	right01
+right01	read	+	restore01	restore01	restore01	restore01
+end01	finish	01
+last10	pop	T	restore10	dead	sample	dead
+restore10	test	end10	dead	right10
+right10	read	+	restore10	restore10	restore10	restore10
+end10	finish	10
+last11	pop	T	restore11	dead	sample	dead
+restore11	test	end11	dead	right11
+right11	read	+	restore11	restore11	restore11	restore11
+end11	finish	11
+dead	stop

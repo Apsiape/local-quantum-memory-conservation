@@ -1,0 +1,37 @@
+{
+  "engines": [
+    "fraction-free real elimination on B^2+n^2 I",
+    "complex tridiagonal cofactors and rank-one inverse"
+  ],
+  "scope": "One large outlier, all sign directions modulo overall sign",
+  "complete": true,
+  "sizes": [
+    {
+      "dimension": 4,
+      "rank_one_cases": 8,
+      "noncommuting": 8,
+      "violates_bound_if_bad_subspace_ignored": 8,
+      "largest_squared_error": "119891992507103773/479104097005090820",
+      "agreement": true,
+      "elapsed_s": 0.001
+    },
+    {
+      "dimension": 8,
+      "rank_one_cases": 128,
+      "noncommuting": 128,
+      "violates_bound_if_bad_subspace_ignored": 128,
+      "largest_squared_error": "2205966360208687688447881243585011188144368475116882263313166156449/17391057377532318783976271207796461520132824950422337636407875587088",
+      "agreement": true,
+      "elapsed_s": 0.06
+    },
+    {
+      "dimension": 16,
+      "rank_one_cases": 32768,
+      "noncommuting": 32768,
+      "violates_bound_if_bad_subspace_ignored": 32768,
+      "largest_squared_error": "57624830826417881502915608021125651173706976364510854893742274608713/911863943749251173191123399747254689230304351171316878387034668856984",
+      "agreement": true,
+      "elapsed_s": 133.919
+    }
+  ]
+}

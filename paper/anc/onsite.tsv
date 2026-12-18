@@ -1,0 +1,4 @@
+exchange	same-label	distinct-copies
+X	non-anchor	data
+Z	non-anchor	data
+Z	all	each-classical-bit

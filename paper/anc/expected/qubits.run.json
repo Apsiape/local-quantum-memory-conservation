@@ -1,0 +1,26 @@
+{
+  "scope": "Two-site edge and two independent Bell pairs, no universal interpreter",
+  "lift": {
+    "cases": 1024,
+    "backward": 512,
+    "with_Y": 448,
+    "with_negative_real_entry": 480,
+    "inverse_negative_control": true,
+    "engines": [
+      "8 by 8 matrix conjugation",
+      "two-sign transport and Walsh inversion"
+    ]
+  },
+  "Bell": {
+    "states": 64,
+    "same_source": 32,
+    "components": 1024,
+    "negative_YY": 16,
+    "visibility": "7/8",
+    "engines": [
+      "16 by 16 density matrix and partial trace",
+      "source match and classical signs for all Pauli components"
+    ]
+  },
+  "agreed": true
+}

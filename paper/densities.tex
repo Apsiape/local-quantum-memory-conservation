@@ -1,0 +1,62 @@
+\section{Conserved densities and their evaluation}\label{charges}
+
+\subsection{Anchoring the translation orbit in two directions}
+For a local $A$ the trace variance of $\sum_{z\in\Lambda}\theta_z A$ divided by $|\Lambda|$ tends on growing cubes to $\dop A A$, by counting overlapping translates. Equivalently the translation orbits of nonempty finite Pauli words form an orthonormal basis of $\D$, with one representative per orbit. The coefficient is the sum of the local coefficients over that orbit. The identity and spatial differences vanish. Translation equivariance, trace preservation and locality of the tick and its inverse give a computable unitary $U_{\rm d}$.
+
+On the control-diagonal subspace of the plane, label each horizontal matter-plus-filler row by whether its factor is identity or orthogonal to identity, conditional on the control background. Do the same for vertical columns. Denote by $\mathcal L_{R,C}$ the sector with active rows $R$ and active columns $C$, and by $\Pi_{R,C}$ its projection including control dephasing. These projections are computable on local tests by partial traces. The sectors reduce time evolution, since at any background the matter and filler actions preserve the trace within each row or column.
+
+\begin{lem}\label{embedding}
+For finite nonempty $R,C$, the map $J_{R,C}A=[A]$ on local elements of $\mathcal L_{R,C}$ extends to an isometry into $\D$ intertwining both time directions. Its adjoint on local representatives is
+\[
+                   J_{R,C}^*[D]=\sum_z\Pi_{R,C}\theta_z D .
+\]
+\end{lem}
+\begin{proof}
+Only the zero shift in \eqref{sus} survives between two elements of this sector. A translation preserving both finite nonempty sets must vanish in both coordinates. This proves the norm identity, and equivariance on local vectors gives intertwining. Pairing with a sector test gives the displayed adjoint. Both labels must align, leaving an effectively finite sum for local $D$. Contraction gives the extension.
+\end{proof}
+
+A signal word $W$ meeting both layers lies in such a sector. An informative invariant density pulls back under $J_{R,C}^*$ to an ordinary invariant with the very same overlap. Strong names transfer by contraction, weak names by testing against $J_{R,C}\Pi_{R,C}A$. Section~\ref{price} proves the two obstructions. Conversely $\pd[W]=J_{R,C}PW$. For $O$ we have exactly
+\begin{equation}\label{flat}
+             \tau((\theta_z O)U^t O)=\id_{\{z=0\}}c_t^2 .
+\end{equation}
+Thus both projected squared norms equal $c^2$ and \eqref{mean} gives the upper bound on their name degrees. Inserting a Fourier phase in the spatial sum leaves \eqref{flat} unchanged, giving the same response at every momentum as in the wavelength decomposition of \cite{amp}.
+
+\paragraph{Why weak data have a different price.}
+In either space there are informative weak names that do not compute $K$. Encode real coefficients in the self-adjoint Pauli basis or the orbit basis by nested binary intervals in $[-1,1]$. The unit ball, fixedness tested locally, and overlap with $O$ or $[O]$ at least $1/2$ impose effectively closed conditions on these codes. Indeed any violation of the squared norm bound occurs on a finite subsum. The class is nonempty by the corresponding projection. For each oracle algorithm restrict a current nonempty effectively closed subclass to a wrong finite answer on some input, or to divergence on some input, when possible. Either restriction can be chosen nonempty and effectively closed, using a cylinder in the former case. Otherwise the algorithm computes $K$ throughout the subclass. For each input search for a finite cover of the whole code space by the enumerated complement and cylinders producing a common answer. Compactness would compute $K$ without an oracle. Nested compactness now gives a code avoiding every such algorithm, which supplies the desired weak name. Compare the role of weak representations in fixed point choice \cite{neum}.
+
+\subsection{Operator norm versus mean square}
+Call an operator norm-quasilocal if it is an operator-norm limit of local matrices. For a fixed such operator undo the readout exchange. Lemma~\ref{drive} and the phase tests remove controls, temporary bits and fillers and dephase matter labels. These conditional expectations are also norm contractions. Faithfulness of trace turns tracial equality into operator equality. Thus the operator is a continuous field over the classical labels with values in the data-qubit algebra, uniformly approximable by local fields. The move equations relate field values by unitary conjugation everywhere, since they hold almost surely under a full-support law.
+
+In a typical row we can reach any prescribed all-ordinary-hole block including its $B$ letters and microscopic copies. To make a gap of length $d$ just right of a cut, move the nearest $n$ non-hole symbols from the left across that cut, pushing existing right symbols onwards by vacancy slides. If $m$ of the moved symbols are anchors, the desired gap receives the initial right $B$ list starting at ordinal $m+1$ by the slot balance of Lemma~\ref{motion}. As $n$ increases, $m$ tends to infinity. Conditional on the left half, thin to disjoint blocks of length $2d$ of the independent uniform right list. Almost surely the requested letters occur. Choose copies freely. Each such construction uses only finitely many slides and works independently in the finitely many occupied rows and columns.
+
+Take a local approximation with uniform error $\delta$. Move to the same prescribed all-hole pattern covering its support. There the invariant commutes with every data $X,Z$ on that block. Averaging the approximation over their conjugations gives a scalar independent of the exterior and still within $\delta$ of the invariant there. Transport back. The same scalar works almost everywhere, hence everywhere by continuity. Let $\delta\to0$.
+
+In contrast $PX_{\Hd}$ and $PZ_{\Hd}$ for a single signal qubit are contractions in the tracial von Neumann algebra, by mean-square limits of uniformly bounded averages. Each lies within $\sqrt{1-c}$ of its Pauli in $L^2$. Expanding the commutator difference gives
+\[
+               \norm{[PX_{\Hd},PZ_{\Hd}]}_2\ge2-4\sqrt{1-c}>0 .
+\]
+This finishes Theorem~\ref{B}.
+
+\subsection{What does a charge mean on an infinite product?}\label{evaluation}
+Local averages of $ZZ$ converge to zero in tracial norm and have expectation $s$ in $\omega_s$. Hence arbitrary tracial approximants do not define expectation by continuity at this state. Bias just the pairs in a finite set $\Lambda$, using the density relative to trace
+\[
+           D_\Lambda=\prod_{i\in\Lambda}(I+s(XX-YY+ZZ)_i),
+           \qquad \norm{D_\Lambda}_2^2=(1+3s^2)^{|\Lambda|}.
+\]
+We distinguish three uses of the conserved data.
+
+\begin{enumerate}
+\item For a tracial observable $a$ use $\tau(D_\Lambda a)$ before exhaustion. Each nonconstant term of $D_\Lambda$ is a linear combination of signal words. Thus for any invariant with computable weak data the value equals $\tau(a)$ on every finite preparation and after exhaustion. This is also evaluation by tracial conditional expectations onto growing windows. The plane argument works for arbitrary states on finitely many signal qubits.
+\item For a local density $D$ the total excess over all translates is $\dop{D_\Lambda-I}{D}$. This finite test extends to every density class. The value is zero on every fixed class with computable weak data since each contributing word meets both layers. Separately, in any finite exhaustion of the Pauli-orbit expansion, all coefficients relevant to the homogeneous bias vanish. A separately given constant must be restored. These are two prescriptions, with no general identification of total excess and an expectation on the completion.
+\item For an actual norm-quasilocal mean conserved on homogeneous states, $\eta\mapsto\eta(D)$ is continuous. On the plane Section~\ref{comparison} applies directly. Conservation up to a boundary of subvolume operator norm suffices, by averaging translates.
+\end{enumerate}
+In the chain below we use only pair preparations with tracial layer marginals, so all contributing nonconstant words are mixed. Equality at the input and trace suffices for entropy maximization with any collection of these constraints on a domain containing trace. A comparison using a Gibbs potential at the proposed output also needs that potential to be defined and equal there and at trace. No exchange of the exhaustion and late-time limits follows from the norm calculation.
+
+\subsection{Joint and unbounded records}
+All bounded fixed operators with computable strong names generate a von Neumann algebra having the trace statistics on every allowed finite preparation. Indeed products have computable strong names. Bound the right factor in operator norm, approximate the left in $L^2$, then use the norm of this local approximant when approximating the right. Integer bounds may be fixed for individual factors. Normality of the finite preparation extends equality from the resulting $*$-algebra. Weak computability alone gave a linear conclusion.
+
+More generally, consider an invariant self-adjoint operator $A$ affiliated with the finite tracial algebra, meaning that its spectral projections belong to it. Suppose a rational local self-adjoint $D$ is available on request of rational $\delta>0$ with $\tau(E)\le\delta$ for $E=1_{(\delta,\infty)}(|A-D|)$. This is approximation in tracial measure \cite[Preliminaries]{ayup}. Put $R(A)=(A-iI)^{-1}$. The initial support of $E R(D)$ has trace at most $\delta$ by polar decomposition. On its kernel $R(D)$ lands in the good spectral subspace, in the domain of $A-D$ with bound $\delta$. The resolvent identity there and the trivial bound two on the remaining support yield
+\[
+                 \norm{R(A)-R(D)}_2\le\delta+2\sqrt\delta .
+\]
+The resolvent is fixed and strongly computable and generates the spectral algebra of $A$. This proves the joint conclusion for all such records, concerning spectral probabilities even when moments do not exist. If a generated algebra distinguishes a finite preparation, some finite polynomial of resolvents and adjoints already distinguishes it. By the relative form of the argument any common measure name for those generators computes $K$.

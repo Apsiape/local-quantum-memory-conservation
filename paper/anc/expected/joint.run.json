@@ -1,0 +1,93 @@
+{
+  "engines": [
+    "literal two-controller local rewrites",
+    "joint logical cut graph with analytic layout multiplicity"
+  ],
+  "scope": "Small signed readers sharing one stream. Full connected components only. No numerical inference of infinite limits.",
+  "runs": [
+    {
+      "sites": 10,
+      "reference_count": 3,
+      "components": 8,
+      "large_skips": 0,
+      "visited": 51856,
+      "largest": 6482,
+      "two_start_components": 0,
+      "both_negative_possible": 0,
+      "agreement": true,
+      "seconds": 0.41
+    },
+    {
+      "sites": 11,
+      "reference_count": 3,
+      "components": 8,
+      "large_skips": 0,
+      "visited": 295012,
+      "largest": 39180,
+      "two_start_components": 0,
+      "both_negative_possible": 8,
+      "agreement": true,
+      "seconds": 2.45
+    },
+    {
+      "sites": 11,
+      "reference_count": 4,
+      "components": 48,
+      "large_skips": 0,
+      "visited": 714384,
+      "largest": 23563,
+      "two_start_components": 0,
+      "both_negative_possible": 0,
+      "agreement": true,
+      "seconds": 5.82
+    },
+    {
+      "sites": 12,
+      "reference_count": 4,
+      "components": 48,
+      "large_skips": 0,
+      "visited": 4238520,
+      "largest": 132301,
+      "two_start_components": 0,
+      "both_negative_possible": 48,
+      "agreement": true,
+      "seconds": 36.77
+    },
+    {
+      "sites": 12,
+      "reference_count": 5,
+      "components": 72,
+      "large_skips": 0,
+      "visited": 2124024,
+      "largest": 52951,
+      "two_start_components": 0,
+      "both_negative_possible": 0,
+      "agreement": true,
+      "seconds": 17.9
+    },
+    {
+      "sites": 13,
+      "reference_count": 5,
+      "components": 72,
+      "large_skips": 0,
+      "visited": 13495764,
+      "largest": 331711,
+      "two_start_components": 0,
+      "both_negative_possible": 72,
+      "agreement": true,
+      "seconds": 121.64
+    },
+    {
+      "sites": 13,
+      "reference_count": 6,
+      "components": 140,
+      "large_skips": 0,
+      "visited": 7383264,
+      "largest": 97281,
+      "two_start_components": 0,
+      "both_negative_possible": 0,
+      "agreement": true,
+      "seconds": 64.16
+    }
+  ]
+}

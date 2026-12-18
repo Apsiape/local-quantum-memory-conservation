@@ -1,0 +1,20 @@
+[
+  {
+    "depth": 2,
+    "cases": 1024,
+    "matches_scalar": true,
+    "inner_excluded_half_unchanged_in_basis": true
+  },
+  {
+    "depth": 5,
+    "cases": 1024,
+    "matches_scalar": true,
+    "inner_excluded_half_unchanged_in_basis": true
+  },
+  {
+    "depth": 11,
+    "cases": 1024,
+    "matches_scalar": true,
+    "inner_excluded_half_unchanged_in_basis": true
+  }
+]

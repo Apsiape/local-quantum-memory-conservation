@@ -1,0 +1,155 @@
+{
+  "scope": "Finite exchangeable rows, labelled winding and an illustrative random walk",
+  "masks": {
+    "engines": [
+      "weighted individual words",
+      "iid probabilities and finite differences"
+    ],
+    "cases": [
+      {
+        "p": "1/2",
+        "k": 2,
+        "n": 6,
+        "words": 64,
+        "k_prefixes": 4,
+        "first_excess_all_ones": "1/1280"
+      },
+      {
+        "p": "1/2",
+        "k": 9,
+        "n": 15,
+        "words": 32768,
+        "k_prefixes": 512,
+        "first_excess_all_ones": "-1/98402304"
+      },
+      {
+        "p": "3/8",
+        "k": 7,
+        "n": 16,
+        "words": 65536,
+        "k_prefixes": 128,
+        "first_excess_all_ones": "-30517578125/724516590053228544"
+      },
+      {
+        "p": "1/4",
+        "k": 4,
+        "n": 15,
+        "words": 32768,
+        "k_prefixes": 16,
+        "first_excess_all_ones": "4782969/1074815565824"
+      },
+      {
+        "p": "1/8",
+        "k": 2,
+        "n": 21,
+        "words": 2097152,
+        "k_prefixes": 4,
+        "first_excess_all_ones": "79792266297612001/1752440687002407403520"
+      },
+      {
+        "p": "1/3",
+        "k": 6,
+        "n": 16,
+        "words": 65536,
+        "k_prefixes": 64,
+        "first_excess_all_ones": "4096/30778405515"
+      }
+    ]
+  },
+  "winding": {
+    "engines": [
+      "literal swaps with individually re-partitioned lists",
+      "co-moving B ordinals, rigid non-vacancy displacement"
+    ],
+    "sizes": [
+      {
+        "period": 2,
+        "configurations": 2,
+        "rounds": 12,
+        "tag_steps": 12
+      },
+      {
+        "period": 3,
+        "configurations": 12,
+        "rounds": 171,
+        "tag_steps": 207
+      },
+      {
+        "period": 4,
+        "configurations": 50,
+        "rounds": 1296,
+        "tag_steps": 1888
+      },
+      {
+        "period": 5,
+        "configurations": 180,
+        "rounds": 7375,
+        "tag_steps": 12725
+      },
+      {
+        "period": 6,
+        "configurations": 602,
+        "rounds": 35748,
+        "tag_steps": 71856
+      },
+      {
+        "period": 7,
+        "configurations": 1932,
+        "rounds": 156751,
+        "tag_steps": 361571
+      },
+      {
+        "period": 8,
+        "configurations": 6050,
+        "rounds": 642624,
+        "tag_steps": 1678720
+      },
+      {
+        "period": 9,
+        "configurations": 18660,
+        "rounds": 2512215,
+        "tag_steps": 7347753
+      }
+    ]
+  },
+  "lift": {
+    "engines": [
+      "lifted bond history recursion",
+      "unrestricted binomial walk and roots of unity"
+    ],
+    "times": 180,
+    "sample": [
+      {
+        "time": 1,
+        "exact_return": "1/2",
+        "modulo_return": "1/2"
+      },
+      {
+        "time": 3,
+        "exact_return": "5/16",
+        "modulo_return": "11/32"
+      },
+      {
+        "time": 10,
+        "exact_return": "46189/262144",
+        "modulo_return": "174763/524288"
+      },
+      {
+        "time": 30,
+        "exact_return": "7391536347803839/72057594037927936",
+        "modulo_return": "192153584101141163/576460752303423488"
+      },
+      {
+        "time": 90,
+        "exact_return": "5688265542052017822223458237426581853561497449095175/95780971304118053647396689196894323976171195136475136",
+        "modulo_return": "255415923477648143059724504525051530603123187030600363/766247770432944429179173513575154591809369561091801088"
+      },
+      {
+        "time": 180,
+        "exact_return": "6168302651345682177380065994506546931108061712599956667125701170675775663727150103157405705028109119930919/146783911423364576743092537299333564210980159306769991919205685720763064069663027716481187399048043939495936",
+        "modulo_return": "391423763795638871314913432798222837895947091484719978451215161922034837519101407243949833064128117171989163/1174271291386916613944740298394668513687841274454159935353645485766104512557304221731849499192384351515967488"
+      }
+    ]
+  },
+  "agree": true
+}

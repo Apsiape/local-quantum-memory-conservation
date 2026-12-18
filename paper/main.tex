@@ -1,0 +1,85 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={A local quantum memory invisible to continuous conservation laws},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hd}{\mathrm H}
+\newcommand{\Vd}{\mathrm V}
+\newcommand{\pd}{P_{\rm d}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\dop}[2]{(#1,#2)_{\rm d}}
+\newcommand{\ML}{Martin-L\"of}
+\newcommand{\half}{\tfrac12}
+\newcommand{\sstar}{s_*}
+\newcommand{\op}{\operatorname}
+\newcommand{\Pa}{\mathcal P}
+\title{\vspace{-2.5em}A local quantum memory invisible\\to continuous conservation laws\\[.3em]\small Entanglement after a quench and the computational cost of conserved charges}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can conserved quantities predict how much entanglement survives local relaxation? A common approach to thermalization in isolated systems uses a generalized Gibbs ensemble that maximizes entropy at the initial values of conserved quantities. We construct a uniform finite-depth circuit on the infinite square lattice for which this prescription predicts a completely mixed pair of qubits, although the pair stays arbitrarily close to a Bell state. The input is a computable full-rank product over cells. Every finite region converges without time averaging. Every exactly conserved function on translation-invariant states that is continuous in their local data takes the same value on the input, the limiting state and the infinite-temperature state. Computing the limiting Pauli Z correlation to arbitrary accuracy is equivalent to solving the halting problem. Its binary expansion is Martin-Löf random. Bounded tracial fixed operators retain the signal. Approximating any informative conserved vector with certified mean-square error requires solving the halting problem, even for extensive charge densities with the tracial covariance norm. These are existence results for engineered circuits. They leave room for generalized ensembles with other notions of conserved data. On a classical line of fair bits, one reversible circuit retains nearly a bit per site that all computable invariant records together miss.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[method]{How this work was done}).
+\par Archive and programs: \href{https://doi.org/10.5281/zenodo.25166306}{doi:10.5281/zenodo.25166306}. Theorems~A--D were first deposited there on 13~December~2026.
+\end{center}
+\noindent{\small\textit{Keywords}\quad thermalization, Floquet circuits, generalized Gibbs ensembles, computability\par
+\noindent\textit{2020 MSC}\quad 82C10, 81P45, 37B15, 03D80\par}
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.34em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\input{quench}
+\input{invariants}
+\input{drive}
+\input{material}
+\input{cost}
+\input{densities}
+\input{chain}
+\input{classical}
+\input{discussion}
+\appendix
+\input{checks}
+\clearpage
+\input{references}
+\end{document}

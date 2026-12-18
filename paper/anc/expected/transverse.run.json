@@ -1,0 +1,204 @@
+{
+  "engines": [
+    "packed 2D controlled signed permutations and full return words",
+    "scalar signed table on only the central gate"
+  ],
+  "scope": "All 16-bit variations of 10 lane and 6 central basis bits for each fixed background. Vertical period exceeds 6 times the depth.",
+  "grid_width": 13,
+  "cases_per_background": 65536,
+  "batches": [
+    {
+      "d": 2,
+      "target": 0,
+      "changed": 32768,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 11.82
+    },
+    {
+      "d": 2,
+      "target": 1,
+      "changed": 32768,
+      "negative": 16384,
+      "agreed": true,
+      "elapsed_s": 23.878
+    },
+    {
+      "d": 2,
+      "target": 2,
+      "changed": 32768,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 35.98
+    },
+    {
+      "d": 2,
+      "target": 3,
+      "changed": 32768,
+      "negative": 16384,
+      "agreed": true,
+      "elapsed_s": 47.921
+    },
+    {
+      "d": 2,
+      "target": 4,
+      "changed": 65536,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 59.821
+    },
+    {
+      "d": 2,
+      "target": 5,
+      "changed": 0,
+      "negative": 32768,
+      "agreed": true,
+      "elapsed_s": 71.509
+    },
+    {
+      "d": 2,
+      "target": 6,
+      "changed": 65536,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 83.789
+    },
+    {
+      "d": 2,
+      "target": 7,
+      "changed": 0,
+      "negative": 32768,
+      "agreed": true,
+      "elapsed_s": 95.897
+    },
+    {
+      "d": 5,
+      "target": 0,
+      "changed": 32768,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 129.971
+    },
+    {
+      "d": 5,
+      "target": 1,
+      "changed": 32768,
+      "negative": 16384,
+      "agreed": true,
+      "elapsed_s": 161.454
+    },
+    {
+      "d": 5,
+      "target": 2,
+      "changed": 32768,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 203.277
+    },
+    {
+      "d": 5,
+      "target": 3,
+      "changed": 32768,
+      "negative": 16384,
+      "agreed": true,
+      "elapsed_s": 235.965
+    },
+    {
+      "d": 5,
+      "target": 4,
+      "changed": 65536,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 268.637
+    },
+    {
+      "d": 5,
+      "target": 5,
+      "changed": 0,
+      "negative": 32768,
+      "agreed": true,
+      "elapsed_s": 301.781
+    },
+    {
+      "d": 5,
+      "target": 6,
+      "changed": 65536,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 333.934
+    },
+    {
+      "d": 5,
+      "target": 7,
+      "changed": 0,
+      "negative": 32768,
+      "agreed": true,
+      "elapsed_s": 366.845
+    },
+    {
+      "d": 11,
+      "target": 0,
+      "changed": 32768,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 465.521
+    },
+    {
+      "d": 11,
+      "target": 1,
+      "changed": 32768,
+      "negative": 16384,
+      "agreed": true,
+      "elapsed_s": 550.62
+    },
+    {
+      "d": 11,
+      "target": 2,
+      "changed": 32768,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 636.372
+    },
+    {
+      "d": 11,
+      "target": 3,
+      "changed": 32768,
+      "negative": 16384,
+      "agreed": true,
+      "elapsed_s": 726.347
+    },
+    {
+      "d": 11,
+      "target": 4,
+      "changed": 65536,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 827.882
+    },
+    {
+      "d": 11,
+      "target": 5,
+      "changed": 0,
+      "negative": 32768,
+      "agreed": true,
+      "elapsed_s": 912.802
+    },
+    {
+      "d": 11,
+      "target": 6,
+      "changed": 65536,
+      "negative": 0,
+      "agreed": true,
+      "elapsed_s": 996.518
+    },
+    {
+      "d": 11,
+      "target": 7,
+      "changed": 0,
+      "negative": 32768,
+      "agreed": true,
+      "elapsed_s": 1081.993
+    }
+  ],
+  "complete": true
+}

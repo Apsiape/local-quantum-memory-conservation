@@ -1,0 +1,23 @@
+{
+  "scope": "A finite crossed twirl and an open two-by-two patch. No infinite time extrapolation.",
+  "state": {
+    "tests": 65536,
+    "nonzero": 2058,
+    "negative": 906,
+    "engines": [
+      "whole 8-qubit density plus Walsh transform",
+      "separate Pauli projections restricted to crossings"
+    ]
+  },
+  "anchoring": {
+    "two_layer_words": 65025,
+    "inequivalent_translates": 64584,
+    "squared_norm": 1007497,
+    "one_layer_negative_control": true,
+    "engines": [
+      "direct sum over spatial shifts",
+      "canonical mixed row and column labels"
+    ]
+  },
+  "agree": true
+}

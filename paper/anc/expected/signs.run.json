@@ -1,0 +1,64 @@
+{
+  "scope": "Finite signed one-cell branching reader. Home component.",
+  "engines": [
+    "reversible local word graph",
+    "static forward outputs and stack-walk counts"
+  ],
+  "runs": [
+    {
+      "sites": 9,
+      "reference_count": 3,
+      "components": 8,
+      "start_with_negative_multiplier": 4,
+      "isolated_loop_cases": 4,
+      "reachable_states": 60936,
+      "largest_component": 7993,
+      "agreed": true,
+      "seconds": 0.26
+    },
+    {
+      "sites": 10,
+      "reference_count": 4,
+      "components": 32,
+      "start_with_negative_multiplier": 16,
+      "isolated_loop_cases": 16,
+      "reachable_states": 511440,
+      "largest_component": 18154,
+      "agreed": true,
+      "seconds": 2.28
+    },
+    {
+      "sites": 11,
+      "reference_count": 4,
+      "components": 32,
+      "start_with_negative_multiplier": 16,
+      "isolated_loop_cases": 16,
+      "reachable_states": 2688736,
+      "largest_component": 95209,
+      "agreed": true,
+      "seconds": 13.31
+    },
+    {
+      "sites": 12,
+      "reference_count": 4,
+      "components": 32,
+      "start_with_negative_multiplier": 16,
+      "isolated_loop_cases": 16,
+      "reachable_states": 12493336,
+      "largest_component": 442068,
+      "agreed": true,
+      "seconds": 69.35
+    },
+    {
+      "sites": 12,
+      "reference_count": 5,
+      "components": 96,
+      "start_with_negative_multiplier": 48,
+      "isolated_loop_cases": 48,
+      "reachable_states": 16712512,
+      "largest_component": 206469,
+      "agreed": true,
+      "seconds": 89.61
+    }
+  ]
+}

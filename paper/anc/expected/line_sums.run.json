@@ -1,0 +1,73 @@
+{
+  "scope": "Finite cyclic move projections for two toy ordered-slot layers",
+  "engines": [
+    "joint marked graph modulo spatial translations",
+    "separate rank graphs and convolution over offsets"
+  ],
+  "runs": [
+    {
+      "sites": 2,
+      "marked_orbits": 162,
+      "components": 37,
+      "largest_component": 18,
+      "matched_squared_norm": "372782966765/822689660928",
+      "all_coefficients_checked": true,
+      "elapsed_s": 0.001
+    },
+    {
+      "sites": 3,
+      "marked_orbits": 2187,
+      "components": 92,
+      "largest_component": 192,
+      "matched_squared_norm": "11779050361378187173/36277959480311808000",
+      "all_coefficients_checked": true,
+      "elapsed_s": 0.005
+    },
+    {
+      "sites": 4,
+      "marked_orbits": 26244,
+      "components": 207,
+      "largest_component": 1600,
+      "matched_squared_norm": "1403870671429239401454435196622772065/5947752009211714359144872508880060416",
+      "all_coefficients_checked": true,
+      "elapsed_s": 0.041
+    },
+    {
+      "sites": 5,
+      "marked_orbits": 295245,
+      "components": 458,
+      "largest_component": 14580,
+      "matched_squared_norm": "55884641043880509743160133410228145772790905304150437/314418105847099935451954716552244435898469112841502720",
+      "all_coefficients_checked": true,
+      "elapsed_s": 0.468
+    },
+    {
+      "sites": 6,
+      "marked_orbits": 3188646,
+      "components": 1017,
+      "largest_component": 129654,
+      "matched_squared_norm": "1561659067701536588690879004267623985659446760026162287666323896357977886928287/11208648039930025692325696383120192223910607139957551640466387968861066015801344",
+      "all_coefficients_checked": true,
+      "elapsed_s": 5.589
+    },
+    {
+      "sites": 7,
+      "marked_orbits": 33480783,
+      "components": 2268,
+      "largest_component": 1165248,
+      "matched_squared_norm": "447205335034850638575871052394522735848115756382478465635330717487166961369772534330411131447172285201316184411/3944773693192507357327523788589007656262332010775670676528852039815220463965142703456079991483353463983106424832",
+      "all_coefficients_checked": true,
+      "elapsed_s": 64.577
+    }
+  ],
+  "ballistic": {
+    "engines": [
+      "open lists of input labels",
+      "relative displacement equation"
+    ],
+    "cases": 400,
+    "same_velocity_persists": true,
+    "opposite_velocity_lost": true
+  },
+  "complete": true
+}

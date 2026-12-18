@@ -1,0 +1,56 @@
+\section{Matching every continuous conserved value}\label{comparison}
+
+Here we use two features of the signed row construction below. A data qubit can travel with a marked classical symbol called an anchor. Each site also holds part of a second ordered list, one letter at an anchor and two elsewhere. Every local move preserves both lists in order, repartitioning the second according to these capacities. A reserve vacancy $E$ can trade places with any symbol, and its count is conserved. The signal at the initial date is carried by an anchor in a designated packed state, or else by a ballistic filler. Each individual row move can be selected by a finite control word (Section~\ref{compiler}).
+
+The idea is to reproduce the initial state on every short strip while allowing anchors to travel arbitrarily far. We repeat only classical data. The distinction between an actual site and its residue modulo the period will be essential.
+
+\subsection{Exact short marginals}
+Fix $k\ge1$. In $\Hd$ repeat the classical matter, temporary bits and vertical lanes including their passive partners horizontally with period $N>k$, larger than the gate neighbourhoods. Rows are independent. Take the usual independent uniform lanes and temporary bits on each period. In a matter period modify only the distribution of the number $L$ of reserves. For $p=\Pr(E)>0$ under trace, choose $N/(k+1)\ge(1-p)/p$ and set
+\begin{equation}\label{mask}
+ \Pr(L=j)=\binom Nj p^j(1-p)^{N-j}
+       -(-1)^j\binom{k+1}j(1-p)^N,\quad 0\le j\le N .
+\end{equation}
+Out-of-range binomials are zero. For $j\le k+1$, $\binom Nj/\binom{k+1}j\ge(N/(k+1))^j$, so these numbers are nonnegative. The correction deletes the zero atom and annihilates all polynomials in $j$ of degree at most $k$ by finite differences, preserving normalization.
+
+Conditionally on $L$, draw the ordinary microscopic row at that count. On $d\le k$ specified distinct residues a given reserve pattern with $a$ ones has conditional probability $(L)_a(N-L)_{d-a}/(N)_d$, with falling factorials. This polynomial in $L$ has the original expectation. Given the pattern the local labels have their ordinary conditional product law.
+
+Keep $\Vd$ unperiodized. In physical coordinates supply a separate $d_s$ at every actual site and trace on the remaining quantum slots. Denote the result by $\eta_k(s)$. Cyclic invariance and row independence give translation invariance, and every finite box spanning at most $k$ horizontal sites has \emph{exactly} its $\omega_s$ marginal. The construction is effective for computable $s$. The classical background is stationary. Indeed for any incoming controls the update permutes the microscopic row including temporary bits, preserving $L$, and its weights depend only on $L$. The controls subsequently translate with their product law on the cylinder. The row schedules may be correlated with each other.
+
+\subsection{A return on the period, a displacement on the line}
+On one specified row the control vectors at successive dates are independent, since each active lane crosses it from distinct initial rows. Thus the row and temporary bits with a marked anchor modulo $N$ evolve by a finite Markov chain. Track in addition the displacement on the infinite lift. Increments depend on the reduced state and fresh controls. They never need the accumulated displacement.
+
+\begin{lem}\label{wind}
+At fixed $N$, the probability that a specified initial anchor ends in any fixed finite set of actual sites tends to zero.
+\end{lem}
+\begin{proof}
+Write $A$ for the anchor count and $M=2N-A$ for the second list length. Both are constant. Use a reserve before each run of non-reserves. Slide each such run one place left, starting with its leftmost token. Ordinary vacancies count as tokens. In one round all tokens and their layout move by $-1$. To track the second list, place a cut before a cell with anchor indicator $u$. The round sends $u$ anchors left through the cut, hence $u$ letters of the second list right. Moving the cut left across the moved cell contributes a further $2-u$ letters. Thus the starting ordinal in the moving frame changes by $-u-(2-u)=-2$. After $NM$ rounds both lists and their partition have returned modulo $N$, and the marked anchor has moved by $-NM$ on the lift. Restore microscopic copies by free changes.
+
+Every required exchange has positive probability. Select only one centre per period, set its temporary control by a toggle, apply the controlled gate, and undo the toggle if used. The lifted copies have disjoint supports. Idle words also have positive probability. There are finitely many reduced states with a mark. Pad all words with idles to a common block length. From every such state the block kernel contains a component of common weight $\delta_N>0$ which keeps that state and chooses displacement $0$ or $-NM$ with equal probability. Indeed subtract the same sufficiently small mass at those two atoms from each kernel.
+
+Use independent component indicators at successive blocks. Given their positions and the residual reduced history, the fair choices in the selected blocks are still independent, since they do not affect that history or any final incomplete block. With $m$ selected blocks the maximum point mass of displacement is at most $2^{-m}\binom m{\lfloor m/2\rfloor}$. Now $m$ tends to infinity in probability. This proves the assertion even if the reduced chain frequently revisits its initial state.
+\end{proof}
+
+\subsection{The two limits and the entropy maximizer}
+Conditional on the initial classical data the quantum evolution permutes slots and applies individual Pauli frames. Unless both ends of some initial pair enter a given observation window, its conditional quantum state is tracial. The possible sources of such pairs belong to the finite rectangle of Section~\ref{cross}. A horizontal filler leaves the window ballistically and an anchor satisfies Lemma~\ref{wind}. A union bound gives vanishing probability of a double arrival. Even for tests inspecting the controls, the error is bounded by twice the test norm times this unconditional probability. Consequently at fixed $k$,
+\begin{equation}\label{periodlimit}
+ T^t\eta_k(s)\longrightarrow\eta_k(0).
+\end{equation}
+The right side retains periodic classical correlations. Now for every continuous invariant on homogeneous states,
+\[
+ I(\Omega_s)=I(\omega_s)=\lim_k I(\eta_k(s))
+       =\lim_k I(\eta_k(0))=I(\tau).
+\]
+The middle equality uses \eqref{periodlimit} before increasing the period. The proof works for every initial pair state with tracial marginals.
+
+The entropy density of a homogeneous state is the infimum of its rectangular entropy densities. Indeed tile large squares by copies of a fixed rectangle, use subadditivity, and bound the remaining boundary by its size times $\log_2 d_{\rm cell}$ for cell dimension $d_{\rm cell}$. The reverse bound is immediate. Saturation of $\log_2 d_{\rm cell}$ forces the state on every rectangle to be maximally mixed. Thus $\tau$ is feasible and uniquely maximizes entropy density. The true limit has a strict deficit already on one cell. A variational potential defined and equal at $\tau$ and $\Omega_{s_*}$ cannot offset this deficit.
+
+Even a prediction rule supplied also with the initial entropy faces an ambiguity. Conjugation of every vertical signal by $X$ preserves the cell spectrum and all these conserved data while reversing the sign of the late $ZZ$ mean. Entropy density itself is preserved by a finite-depth tick, since only boundary gates can affect a box entropy by more than zero and their total contribution is of surface order. It is discontinuous in local data, as the differing input and trace entropies here illustrate.
+
+\subsection{Programs and finite dependence}
+For program $j$ use $\omega_{s_*}$ if it never stops and $\eta_{t+1}(s_*)$ if it stops at step $t$. For a local query simulate through its horizontal span. A later switch leaves the answer exactly unchanged. This supplies programs uniformly computing valid states. Their limiting means are above $1-\epsilon$ and zero respectively, which proves Theorem~\ref{A}(4). This argument makes no fixed-margin claim for varying independent cell products alone.
+
+Two refinements specify the domain of the conservation statement. Suppose an algorithm computes a real from a program for local data, giving the same real on every program for a given state. On uniformly computable sequences converging effectively to a computable state in its domain it preserves convergence. Otherwise a fixed rational gap from the limiting state's value recurs infinitely often. Strict tests extract an effective subsequence exhibiting that gap. Switch from the limit to member $t$ of this subsequence upon halting at step $t$. For each query one can wait until any later switch changes the answer by less than half the tolerance, reserving the other half for computation. The gap would decide halting.
+
+For computable $s$, search by strict finite tests for dates $t_k$ at which $T^{t_k}\eta_k(s)$ lies within $2^{-k}$ of trace on a centred square of width $k$. Equation~\eqref{periodlimit} ensures success. The initial sequence tends effectively to $\omega_s$ and the translated sequence effectively to $\tau$. The preceding argument gives equal values for an invariant algorithm even on computable homogeneous states promised ordinary limits. It never queries an algorithm on a noncomputable endpoint.
+
+One may instead require the domain to contain the homogeneous states with finite dependence, with no common supplied range. Approximate the classical row law on the finite cone needed for both tests at dates zero and $t_k$. In each row give each site an independent uniform finite priority and an independent sample of a period including controls. At each output site read the period of the highest priority within radius $L_0$, at the offset from its owner modulo $N$, breaking ties to the left. A unique maximum in the intersection of all search intervals for a span $d$ gives the correct joint law there by cyclic invariance. The failure probability is at most $2d/(2L_0+1)$ plus the tie probability on the union, bounded by the number of pairs divided by the priority alphabet size. Take a union bound over rows and make twice the resulting error smaller than $2^{-k}$. This coupling controls both tests. Finite-time evolution preserves finite dependence with a larger range. The two sequences now give the same endpoint equality by continuity or by the program argument. This last comparison requires no relaxation of the intermediate states.

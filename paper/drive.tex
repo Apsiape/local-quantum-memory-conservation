@@ -1,0 +1,75 @@
+\section{From local moves to one repeated circuit}\label{compiler}
+
+We need one deterministic time evolution with exactly the fixed equations of a whole list of moves. Invariance under every gate clearly suffices. Necessity and convergence of the individual powers require an argument.
+
+\begin{lem}[Control registers]\label{drive}
+Given finitely many involutive unitaries $V$ on matter intervals of radius at most $r\ge1$, there is a translation-invariant finite-depth tick whose powers converge weakly on tracial $L^2$ to projection onto the matter vectors fixed under conjugation by every translated $V$. All added registers have identity factors in that space. This works for a line, or for parallel rows with controls moving across the rows. For permutation gates the diagonal dynamics is classical.
+\end{lem}
+
+\begin{proof}
+Give each site two temporary matter qubits. Assign one as control to each choice and include the choices $X,Z$ on each temporary qubit controlled by the other. At the selected centre write
+\[
+ a=X_{\rm control},\qquad b=\op{diag}(I,V)_{\rm control}.
+\]
+Four bit lanes $x,y,u,v$ and a selector lane $w$ move by
+\[
+                    (1,2,2,1,3)
+\]
+sites vertically per tick on the plane. On the line multiply these speeds by $L=100(r+1)$ and move right. The selector has a symbol for each choice and idle symbols padding to a power of two, with at least one idle. Enable a proposal only when all other selectors within $2r$ along the row are idle. At an enabled centre apply
+\begin{equation}\label{gate}
+                         a^{xy}b^{uv}
+\end{equation}
+with the right factor first, then translate the lanes. Overlapping selector tests are diagonal and simultaneously enabled matter supports are disjoint. The controlled gates commute across centres and can be scheduled by finitely many residue classes. Balance each lane by an equal passive return lane. One opposed unit shift takes cross-site swaps followed by on-site swaps, repeated for larger speeds. Thus the tick has the stated symmetry and finite depth. For background on reversible automata and the index of one-dimensional transport see \cite{sw,index}.
+
+\paragraph{Two time directions.}
+Use forward conjugation $U$ in this proof. The inverse powers will have the adjoint limit. The subspace diagonal in all moving controls is reducing. A matrix unit with a disagreement in a moving register retains that disagreement at its translated position. Eventually it pairs to zero with any fixed local test in either time direction. Density gives weak limit zero on the complementary subspace. In the diagonal subspace vectors are square-integrable functions of classical backgrounds with values in tracial matter space.
+
+Take any subsequential weak operator limit $Q$ of positive powers tending to infinity. Such subsequences suffice by boundedness and separability. Since $Q$ commutes with each inverse power, taking their corresponding weak limit with $Q$ fixed gives $QQ^*=Q^*Q$. Thus $\overline{\op{ran}Q}=\overline{\op{ran}Q^*}$.
+
+Toggle one bit of a lane, or apply an involutive permutation of a bounded block of selectors. Let $D_j$ implement that change at its transported position at date $j$. Consider
+\[
+ S_n^+=U^{-n}D_n U^n,\qquad S_n^-=U^n D_{-n}U^{-n}.
+\]
+These transformations, related to the homoclinic method in ergodic theory \cite{ryzh}, stabilize on local control-diagonal tests. Indeed
+\[
+ (S_n^+)^{-1}S_{n+1}^+=U^{-n}(D_n^{-1}U^{-1}D_{n+1}U)U^n .
+\]
+The inner correction changes no control label. It acts only where the layer at date $n$ changed. The past correction uses date $-n-1$. On the plane the changed row escapes and matter never leaves that row. On the line the change begins within $3r$ of the transported block and spreads by at most $2r$ per intervening tick. Both corrections thus miss any fixed matter support eventually, even for tests reading their controls diagonally. This proves strong convergence to involutions $S^\pm$, including convergence of adjoints.
+
+For local $h$, eventually $S_n^-U^n h=U^n h$ and $S_n^+U^{-n}h=U^{-n}h$. Taking matrix elements gives $S^-Q=Q$ and $S^+Q^*=Q^*$. The common range closure is fixed by every such past and future modification, hence by their products.
+
+\paragraph{Isolating a single gate.}
+At the origin write $A_x,A_u$ for past modifications and $B_y,B_v$ for future ones. A past modification compensates by matter actions strictly on the negative side, a future one on the positive side and at the centre. The latter central factor is $G_0(c')^*G_0(c)$ for changed and original control backgrounds $c',c$, where $G_j$ is the layer at date $j$. To see the dependence on the controls, put $M_k=G_{k-1}\cdots G_0$. The comparison telescopes by
+\[
+ M_{k+1}'{}^*M_{k+1}
+    =(M_k'{}^*M_k)\,[M_k^*(G_k'{}^*G_k)M_k] .
+\]
+Relative layers are finite gates after cancellation. Reading inverse layers gives the past version.
+
+% Added in version 1.1.0
+Truncate both comparisons at a finite depth. A single bit toggle at time distance $k\ge1$ changes only the gate at its transported centre, with matter radius at most $r$. Conjugation through each intervening layer enlarges the radius by at most $2r$, since enabled gates are disjoint and each meeting the current support has diameter at most $2r$. There are at most $k$ such layers, also for inverse transport. On the line the remote support is therefore within $r+2rk$ of a centre at distance at least $Lk$. It misses the central interval $[-r,r]$ and stays strictly on its own side. For a past selector change on the whole radius-$2r$ block, affected centres start within $4r$ of the transported origin, so even $5r+2rk$ leaves the central interval clear.
+
+For the fast bit, a dependence on the slow origin bit at intermediate time distance $0\le l\le k$ would require its gate to meet the transported support. Allowing another $r$ for that gate gives a necessary separation at most $2r+2rk$. But
+\[
+                     2Lk-Ll\ \ge\ Lk\ >\ 3r+2rk
+                     \qquad(L=100(r+1)).
+\]
+On the plane matter never changes row and $2k>l$. Thus fast remote corrections are independent of the slow origin bit. The reverse dependence is allowed.
+
+Use $[D,E]=DED^{-1}E^{-1}$ and form
+\[
+             H_1=[A_x,B_y],\qquad H_2=[A_u,B_v].
+\]
+Each restores the full control background. In $H_1$ the fast positive-side factors cancel, since changing $x$ does not affect them, leaving only a possible negative residue. In $H_2$ the fast negative-side factors cancel by independence from $v$, leaving only a possible positive residue. For an enabled choice the two future central factors for $y,v$ are respectively $b^{-uv}a^x b^{uv}$ and $b^{u(2v-1)}$. Comparing the settings of $x$ and of $u$ leaves centres $b^{-uv}a b^{uv}$ and $b^{\pm1}$. Each word can still have a remote effect. Since the words restore the controls, these remaining effects act on disjoint matter supports away from both centres. The outer commutator cancels both and leaves
+\begin{equation}\label{isolate}
+             [b^{-uv}a b^{uv},b^{\pm1}]=\op{diag}(V,V)
+\end{equation}
+by $V^2=I$. A disabled choice gives identity. The calculation can be made on finite excursions before passing to the strong limits.
+
+A past selector permutation of the radius-$2r$ block can impose any choice with idle neighbours. Its compensations miss the centre. Conjugating the isolated word by this change gives the required central equation on the original pattern. There are finitely many patterns per centre and countably many centres, so all these equations hold simultaneously almost everywhere. The $X,Z$ tests force identity on the temporary bits.
+
+\paragraph{Identifying the limit.}
+The space satisfying the matter equations while allowing lane dependence reduces the dynamics. Each layer fixes its matter part, as seen first on finite subproducts and by testing locally. The only remaining action is translation of the lanes, mixing under the product law by eventual separation of finite coordinate sets. Thus $Q$ on this space averages over lanes. Both range closures lie in this space, so $Q$ kills its orthogonal complement. Every cluster point equals the asserted fixed projection. Restriction to the diagonal gives the classical statement, with diagonal phase gates acting trivially.
+\end{proof}
+
+Additional free opposed filler shifts mix by the same separation argument. Tensoring on simple tests incorporates them. The plane projection on matter is the product of the row projections, since the equations on different rows are independent and any local tensor occupies only finitely many rows. At one row one can realize a desired move by \eqref{gate} alone with $xy=0$, $uv=1$ and temporary control set to one, using the $a$ factor alone to toggle and restore it. This justifies the control words in Lemma~\ref{wind}.

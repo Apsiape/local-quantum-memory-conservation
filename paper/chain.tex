@@ -1,0 +1,96 @@
+\section{Two moving layers on a chain}\label{line}
+
+A row and a column met at a unique source. Two chains can share infinitely many sources. We replace the geometric cutoff by a second moving qubit with an effectively localized projection. The first chain, denoted $B$ in this section, is the row of Section~\ref{material} with longitudinal controls and a right-going readout filler. The second, $C$, has its own longitudinal controls and a left-going readout filler. Both use Lemma~\ref{drive}.
+
+\subsection{A reference qubit carried by excursions}
+In $C$ assign an independent classical symbol $u_i=-1,0,1$, written $-,0,+$, with dyadic probabilities $a,1-a-b,b$ where $0<b<a$ and $a+b<1$. Realize the weights by uniform microscopic copies. There are two qubit slots per site. The first $1+u_i$ carry ordered data and the rest are unused. The only changes of macroscopic words are
+\begin{equation}\label{motz}
+                 00\longleftrightarrow +-,\qquad
+                 0+\longleftrightarrow +0 .
+\end{equation}
+These occur among the Motzkin moves of Bravyi, Caha, Movassagh, Nagaj and Shor \cite[Eq.~(3) and Lemma~1]{bravyi}. Fan et al.~\cite[Appendix~H, Eqs.~(H1a--b)]{fan} consider precisely the restriction to pair creation and annihilation and one flat exchange at the level of allowed transitions. We use this restriction to transport ordered qubits with a biased reference law. The Hamiltonian local-charge question is different.
+
+Exchange individual microscopic blocks, matching the ordered data lists and separately the unused lists. Allow free copy changes, phase tests on classical bits and $X,Z$ tests on unused slots. By on-site exchange read the first data slot on a zero and the left-moving filler otherwise. For the excursion viewpoint compare Ferrari and Gabrielli \cite{ferrari}.
+
+Define the stationary reflected walk
+\[
+ D_i=\max\left(0,\sup_{m\ge1}\sum_{j=i-m+1}^i u_j\right)
+     =\max(0,D_{i-1}+u_i).
+\]
+A minus with $D_{i-1}=0$ is a boundary. Both sides of each move have the same outgoing height for any incoming height, and neither side contains a boundary. Hence boundary positions are fixed. For an infinite disjoint layer, start from zero at successively more distant cuts outside moved bonds. The resulting heights at untouched cuts increase to the past supremum and agree for the two layouts. The two-step calculation treats interior cuts. The omitted exchange $0-\leftrightarrow-0$ would move a boundary at height zero.
+
+Choose rational $z>1$ with $m=\E z^{u_i}<1$ and small rational $\delta>0$ with $z^\delta m<1$. By a union bound and the exponential moment,
+\[
+ \Pr(D_i\ge r)\le z^{-r}m/(1-m)\quad(r>0).
+\]
+Absence of a boundary in the next $n$ steps implies $D_i>\delta n$ or an increment sum at least $-\delta n$, the latter of probability at most $(z^\delta m)^n$. This gives effective exponential tails on both flanks by stationarity. Flux balance across neighbouring levels gives a geometric height law with ratio $b/a$. Thus
+\[
+         \nu=\Pr(u_i=0,\ D_{i-1}=0)=(1-a-b)(1-b/a).
+\]
+Take $a$ small and $b=a^2$ so $2(1-\nu)<\epsilon/4$.
+
+Between successive boundaries the word is a finite nonnegative excursion ending at zero. All shapes of that length communicate. Slide the up-step of an innermost $+0^j-$ to the right, remove the pair and repeat to reach all zeros. The ordered data list has length equal to the interval length. At a zero with incoming height zero the data ordinal is precisely its position relative to the left boundary. Thus at two dates satisfying that event the qubit is the same, unrotated. The autocorrelation at zero is at least $2\nu-1$, since all further matches are nonnegative. Each active data qubit stays inside its boundary interval.
+
+\begin{lem}\label{localized}
+For every nonempty word $f$ of signal Paulis in $C$, the vector $e=P_C f$ has computable centred local approximants of radius $r$ with tracial norm error at most $C_0\exp(-c_0r)$ for effective positive constants.
+\end{lem}
+\begin{proof}
+First discard terms containing a filler. The remaining test requires zeros at the marked sites. Fix the boundaries and the ordered quantum data. In each complete excursion meeting the test, average over the possible shapes and copies with weights proportional to microscopic multiplicity. Place each resulting Pauli back at the slot of the corresponding ordinal in the actual word and take identity on unused slots. A marked boundary gives zero.
+
+This is the orthogonal projection. Replacing a complete excursion leaves exterior heights and boundaries unchanged. Conditional on the exterior and these boundaries, microscopic words have their uniform trace weights. The moves connect the entire class, identify its ordered slots and average away all unused data by the Pauli tests. The average is invariant and preserves pairing with any invariant. This argument conditions only on the finite intervals in use.
+
+Start the height recursion at zero far to the left in the approximating window. Use the nearest complete enclosing intervals found there and return zero on failure. By monotonicity the first true boundary synchronizes the two recursions. A true boundary on each outer flank of the support suffices for correctness. The exceptional probability is exponentially small, and the operators averaged are contractions with zero data trace. Taking square roots gives the stated bound.
+\end{proof}
+
+\paragraph{No frozen norm-quasilocal observable.}
+Use the continuous fields of Section~\ref{charges}. Take a local approximation of uniform error $\eta$ supported in an interval of length $n$. At the all-zero configuration twirl the unused slots. Now insert more than $n$ pluses immediately to the left of the interval and as many minuses on its right, keeping its zeros and copies. This finite excursion is reachable from zeros. The same local approximation applies on the block, but pulling it back along the ordered slots shifts its active support completely outside. The two approximations of the original invariant differ by at most $2\eta$. Tracing the exterior makes the first within $2\eta$ of a scalar. Any prescribed finite word embeds in a complete excursion by padding with enough pluses and then minuses. Reach it from the all-zero field and use uniform local approximation once more. The same scalar works up to $O(\eta)$ everywhere. Taking $\eta\to0$ gives scalarity on $C$. For the product, slice against arbitrary local tests on each factor. The fixed projection factors by weak convergence, so the slices are norm-quasilocal invariants in the other chain. Scalarity on both chains suffices.
+
+\subsection{Summing over possible sources}
+Let $p_i(t),q_i(t)$ be the tracial probabilities in $B,C$ respectively that the signal initially at $i$ is the qubit read at zero at time $t$, including filler matches. These equal the single-axis transfer correlations. For $B$, a data match is a packed-to-packed passage, hence has trivial frame on Paulis. In $C$ the ordered data are unrotated. Each probability has an ordinary limit for fixed $i$. Independence of the two backgrounds and exclusivity of a common source give the pair exactly as
+\begin{equation}\label{g}
+                 d_{s g_t},\qquad
+        g_t=\sum_i p_i(t)q_i(t)\ge c_t(2\nu-1).
+\end{equation}
+
+To contribute both endpoints to a fixed window from a distant site, at least one qubit must travel the distance as data, since the readout fillers move in opposite directions. By \eqref{displace} and the boundary estimate this has an effective exponential tail, uniform in time, summable over sources. Replacing all initial pairs outside a large interval by trace changes a local answer by at most twice the test norm times this tail. For the remaining finite preparation the ordinary limit follows from tracial weak convergence and is computable in $K$ by \eqref{mean}. Thus the full quench converges locally to a stationary state with a $K$-name. In particular $g_t\to g$ with $s_*g>1-\epsilon$.
+\subsection{Pulling a density back to a single chain}
+For nonempty signal words $b_1$ on $B$ and $f$ on $C$, put $e=P_C f$. With the spatial sum over the line, we claim
+\begin{equation}\label{J}
+            J_e h=[h\otimes e],\qquad
+            \pd[b_1\otimes f]=J_e P_B b_1 .
+\end{equation}
+We define the brackets on the left by a norm limit. For a centred local $w$ of radius $r$ in $C$, factor the covariance sum between the layers. Only $|z|\le2r$ survives, with each term bounded by $\norm{h}_2^2\norm{w}_2^2$. Consequently
+\begin{equation}\label{star}
+ \norm{J_w}\le\sqrt{4r+1}\norm{w}_2,\qquad
+ J_w^*[D]=\sum_z\tau_C\big((I\otimes w^*)\theta_zD\big),
+\end{equation}
+where $\tau_C$ is partial normalized trace and the adjoint sum is finite for local $D$. Telescope the approximants of Lemma~\ref{localized}, calling their differences $w_r$ including the initial term. The operator bounds sum effectively. This defines $J_e$ and its adjoint with strong algorithms. One tick adds only a constant to support radii. Evolved and original approximants differ by exponentially small tracial errors since $U_C e=e$, so \eqref{star} gives identical map limits. Thus $J_e$ intertwines evolution in both directions.
+
+For the second identity in \eqref{J} pair the powers of $[b_1\otimes f]$ with a local $[a_1\otimes d]$. The spatial sum factors term by term. At shift $z$ each term is bounded in magnitude by $C_1\exp(-c_1|z|)$ uniformly in time. Indeed only the label-diagonal part of the test contributes. Conditional on a history, a transported signal word has distinct nonidentity slots, all of which must meet the local test to avoid a vanishing trace. For $|z|$ large an all-filler match on both chains would require opposite translations to meet the same bounded region. Some data slot must travel at least $|z|-O(1)$. The two unconditional displacement bounds and a finite union bound suffice, also in reverse time. Passing to the limit gives
+\[
+        \sum_z\ip{a_1}{\theta_z P_B b_1}\ip{d}{\theta_z e}.
+\]
+This is the pairing with $J_eP_B b_1$ by \eqref{star} and the summable approximation. Local product tests span densely. Taking Ces\`aro averages identifies the same weak limit with the projection, proving \eqref{J}.
+
+If an invariant density $Q$ sees $[b_1\otimes f]$, then $J_e^*Q$ is fixed on $B$ and sees $b_1$. Strong names transfer by the adjoint algorithm. Weak names transfer by approximating $J_e h$ for local $h$, with a fixed integer bound for $\norm{Q}_{\rm d}$ to control the error. In ordinary space simply contract against $f$. Section~\ref{price} now proves both claims for mixed words. Chain $C$ itself has computable conserved information.
+
+\paragraph{Randomness on the line.}
+For the on-site word $ZZ$, \eqref{g} is exactly the density autocorrelation in \eqref{sus}. Hence $g=\norm{\pd[ZZ]}_{\rm d}^2$ is right-c.e.\ by \eqref{mean}, and computing it gives a strong name of an informative fixed vector. To prove randomness take $f=Z$ and let $r_z=\ip e{\theta_z e}$. These are the limiting reference match probabilities up to reflection, so $r_z\ge0$, $\sum_z r_z\le1$ by finite partial sums and $r_0\ge2\nu-1>1/2$. Their tails are effectively exponential by approximating centred translates on disjoint supports. Thus
+\[
+                J_e^*J_e=\sum_z r_z\theta_z
+\]
+has an effective inverse. Divide by $r_0$ and use the Neumann series with remainder norm ratio at most $(1-r_0)/r_0<1$. Applying $(J_e^*J_e)^{-1}J_e^*$ to \eqref{J} recovers $P_B Z$ by a bounded effective map of computably bounded norm. From $n$ bits of $g$, \eqref{mean} yields a local density average within squared error $2^{1-n}$ of the projection. Apply the map and approximate locally within $2^{-\lceil n/2\rceil}$ in norm. The resulting squared error is $O(2^{-n})$ with an effective constant. Equation~\eqref{tail} again settles all halts through length $n-O(1)$, proving the prefix bound. Multiplication by $s_*$ preserves it.
+
+\subsection{Interactions without a computability assumption}
+Suppose the mean $\eta(D)$ is conserved on homogeneous states and
+\begin{equation}\label{interaction}
+ D=\sum_j D_j,\qquad \supp D_j\subset S_j,\qquad
+           \sum_j |S_j|\norm{D_j}_\infty<\infty ,
+\end{equation}
+where each $S_j$ is finite and nonempty. For translation-invariant interactions satisfying $\sum_{X\ni0}\norm{\Phi(X)}_\infty<\infty$, take $D_X=\Phi(X)/|X|$. The bound uses support cardinality. At most $|S_j|^2$ translates overlap each term with itself, so $[D]$ exists in $\D$.
+
+First, $[D]$ is fixed. Take intervals of length $l$ containing a copy of a centred local self-adjoint test $L$. Prepare independent identical tiles of relative density $I+tL$ for small $t$ of either sign, and average over tiling origins. The derivative of the mean at zero is $\dop L D/l$, since differentiating selects a single translated tile. Each term meets at most $|S_j|$ tiles, and telescoping the tile states bounds its difference quotient by $|S_j|\norm L_\infty\norm{D_j}_\infty$. One tick increases support cardinality by at most a fixed factor. Conservation gives equal derivative pairings before and after the tick for every $L$, proving the claim.
+
+Second, $J_e^*[D]$ is norm-quasilocal. For $w_r$ in \eqref{star} at most $(2r+1)|S_j|$ translates contribute for $D_j$, each bounded in operator norm by $\norm{w_r}_2\norm{D_j}_\infty$ by taking unit-vector matrix elements on $B$ and using trace Cauchy--Schwarz on $C$. Sum in $r$ and $j$. The resulting operator is fixed on $B$ and therefore scalar by Section~\ref{charges}. Equation~\eqref{J} makes every mixed coefficient zero since $b_1$ is centred.
+
+Finally the total excess $\dop{D_\Lambda-I}D$ is zero on every interval by the mixed expansion. Divide by $|\Lambda|$. For each fixed $D_j$ the normalized excess tends to $\omega_s(D_j)-\tau(D_j)$ by translating its support through the interval. At most $|\Lambda||S_j|$ translates meet the bias, giving a summable majorant $2|S_j|\norm{D_j}_\infty$. Dominated convergence gives $\omega_s(D)=\tau(D)$. This proves the chain assertion without summing an uncontrolled Pauli expansion. The entropy proof of Section~\ref{comparison} applies to intervals.

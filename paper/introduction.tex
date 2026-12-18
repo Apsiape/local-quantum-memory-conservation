@@ -1,0 +1,117 @@
+\section{What can conservation predict?}\label{intro}
+
+Prepare a pair of qubits at each site of a square lattice. Send one member along its row and the other along its column. Each layer by itself starts at infinite temperature and stays there. After a long time, can the two qubits read out at a site still be entangled?
+
+This question tests a prescription used in the physics of thermalization. When a local state settles down, list the conserved quantities, fix their means from the preparation and maximize entropy. Generalized Gibbs ensembles use additional charges when energy alone gives too little information \cite{iliev,rigol}. In our example one can go further and supply the value of \emph{every} conserved function continuous in the local state, even one that no algorithm can evaluate. These data permit the infinite-temperature state. It uniquely maximizes entropy per cell. Its Bell fidelity is $1/4$. The actual fidelity can be made as close to one as desired.
+
+Where did the conserved part of the correlation go? An exact projection onto the fixed space accounts for the entire limiting correlation, as in the Mazur--Suzuki theory \cite{mazur}. Two facts explain how this can coexist with the entropy prediction. The fixed space uses a mean-square norm, and evaluation on a biased infinite product can be discontinuous in that norm. Further, even to approximate \emph{one} fixed vector accounting for any nonzero fraction of the signal requires an oracle for halting. A coarse lower bound on the retained entanglement is easy to compute.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \y in {-.78,0,.78}{
+ \draw[sea!35,line width=.8pt] (-1.93,\y)--(1.93,\y);}
+\foreach \x in {-1.12,0,1.12}{
+ \draw[rust!35,line width=.8pt] (\x,-1.23)--(\x,1.23);}
+\draw[sea,very thick] (-1.93,0)--(1.93,0);
+\draw[rust,very thick] (0,-1.23)--(0,1.23);
+\foreach \x in {-1.12,0,1.12}{\foreach \y in {-.78,0,.78}{
+ \filldraw[fill=white,draw=black!45] (\x,\y) circle (2.6pt);}}
+\filldraw[fill=sea!20,draw=black,thick] (0,0) circle (4.6pt);
+\node[sea,anchor=west] at (2.06,0) {row};
+\node[rust,anchor=south] at (0,1.31) {column};
+
+\begin{scope}[xshift=4.2cm]
+\node[anchor=west,font=\small\bfseries] at (0,1.32) {Bell fidelity at late times};
+\fill[black!9] (0,.5) rectangle (6,.84);
+\fill[sea] (0,.5) rectangle (5.775,.84);
+\fill[black!9] (0,-.58) rectangle (6,-.24);
+\fill[rust] (0,-.58) rectangle (1.5,-.24);
+\node[anchor=west] at (0,.16) {circuit};
+\node[anchor=east,sea] at (6,.16) {$>1-3\epsilon/4$};
+\node[anchor=west] at (0,-.94) {maximum entropy};
+\node[anchor=east,rust] at (6,-.94) {$1/4$};
+\end{scope}
+\end{tikzpicture}
+\caption{Only the highlighted cell can send both members of an initial pair to the two readouts at the origin. Thus two single-qubit return probabilities suffice to determine the pair state. The bars illustrate the lower bound at $\epsilon=0.05$ and the exact entropy prediction.}\label{fig:cross}
+\end{figure}
+
+\paragraph{Reading guide.}
+Sections~\ref{cross} and \ref{comparison} give the two physical arguments using a single row as a building block. A row retains a qubit because two ordered lists of colours strongly prefer to align. On a periodic classical background the lists can wind around the period and the qubit escapes along the infinite row. Sections~\ref{compiler}--\ref{price} construct the row and show why a conserved predictor would determine halting. Section~\ref{charges} treats extensive sums, Section~\ref{line} replaces the crossing on a chain, and Section~\ref{bits} gives the classical result. Section~\ref{limits} discusses purifications and the scope of the inference problem.
+\subsection{Setup and results}
+We take infinite volume first. One tick is a bounded-range finite-depth circuit on finitely many qubits per cell. The whole tick commutes with all translations $\theta_z$. Write $T$ for forward state evolution, $U$ for Heisenberg evolution, $\tau$ for the normalized product trace and $P$ for the fixed projection on $L^2(\tau)$, with $\ip{A}{B}=\tau(A^*B)$. A local limit means trace-norm convergence on each fixed finite region. A name of a state supplies expectations of rational local matrices to any requested absolute error. Write $K$ for the halting set and $0'$ for its Turing degree.
+
+Distinguish two signal qubits $\Hd,\Vd$ per cell. Let $\omega_s$ be the product over cells of
+\begin{equation}\label{pair}
+ d_s=(1-s)I_4/4+s|\Phi\rangle\langle\Phi|
+     =\tfrac14(I+s(XX-YY+ZZ)),\qquad
+ \Phi=(|00\rangle+|11\rangle)/\sqrt2 ,
+\end{equation}
+with trace on the other slots. Thus $\omega_0=\tau$. Set $O=Z_{\Hd}Z_{\Vd}$ at the origin. The state has full rank on every finite region for $s<1$. We ask what happens to the pair when $s$ is close to one.
+
+\newpage
+\begin{mainthm}[The square-lattice quench]\label{A}
+For any rational $0<\epsilon<1/10$ one can construct one such circuit and a dyadic $1-\epsilon/4<s_*<1$ with the following properties.
+\begin{enumerate}
+\item $U^t\to P$ weakly. For every $0\le s\le1$, $T^t\omega_s\to\Omega_s$ locally, with $\Omega_s$ stationary. The pair state is exactly $d_{s c_t^2}$, where $c_0=1$, $c_t>1-\epsilon/4$ are computable dyadics and $c_t\to c\in(1-\epsilon/4,1)$.
+\item $\Omega_{s_*}(O)=s_*c^2>1-\epsilon$ is a right-c.e.\ \ML\ random real of degree $0'$. The least degree of a name of $\Omega_{s_*}$ is $0'$.
+\item For every $0\le s\le1$, every real function $I$ continuous in local data on all translation-invariant states and satisfying $I\circ T=I$ has $I(\omega_s)=I(\Omega_s)=I(\tau)$. Under all these constraints the unique maximizer of entropy density is $\tau$.
+\item On computable homogeneous inputs promised an ordinary limit with limiting $O$ mean either zero or above $1-\epsilon$, deciding which is undecidable. This family allows long-range periodic classical correlations.
+\end{enumerate}
+\end{mainthm}
+
+Here right-c.e.\ means a limit of a computable decreasing sequence of rationals. Randomness concerns the binary expansion of the real. For the state, $K$ computes a name and every name computes $K$. The hard decision family varies the preparation. A single full-rank product input already gives the random height in part~2.
+
+To measure the cost of computing conserved information, form the Hilbert space $\D$ of extensive densities by quotient and completion of local matrices in
+\begin{equation}\label{sus}
+ \dop{A}{B}=\sum_{z\in\Z^d}
+ [\tau(A^*\theta_z B)-\tau(A^*)\tau(B)] .
+\end{equation}
+Write $[A]$ for a class and $\pd$ for its fixed projection under the induced dynamics. This is the tracial susceptibility space \cite[Sec.~5]{doyon}. In either space a \emph{strong name} returns rational local approximants with norm error at most $2^{-n}$ on request $n$. A \emph{weak name} returns inner products against rational local tests uniformly to requested accuracy. A vector sees a test if their inner product is nonzero.
+
+\begin{mainthm}[Conserved vectors]\label{B}
+In Theorem~\ref{A}, let $W$ be any nonidentity finite Pauli word on the signals. In $L^2(\tau)$ every strong name of any fixed vector seeing $W$ computes $K$, and no such vector has a computable weak name. The same holds in $\D$ for $[W]$ if $W$ meets both layers. Both $\norm{PO}_2^2$ and $\norm{\pd[O]}_{\rm d}^2$ equal $c^2$, and $K$ gives strong names of both projections. All operator-norm quasilocal fixed observables are scalar, although there are noncommuting bounded tracial fixed operators.
+\end{mainthm}
+
+A charge in either completion needs an evaluation convention. We first prepare finitely many biased pairs in trace. For observables we then exhaust space. For densities we test total translated excess on each finite preparation, or separately exhaust the relevant translation-orbit coefficients. Section~\ref{charges} proves equality with trace for computable fixed data under each prescription.
+
+The next construction replaces the crossing of rows and columns by two parallel chains.
+
+\begin{mainthm}[Chain and pure inputs]\label{C}
+A two-layer chain with both signals mobile and no nonscalar norm-quasilocal fixed observable has an ordinary local limit from a computable full-rank cell product. The pair has Bell fidelity above $1-3\epsilon/4$ at every date and in the limit, with a right-c.e.\ \ML\ random limiting $ZZ$ mean of degree $0'$. Both name obstructions hold in both spaces for words meeting both signal layers, and every conserved interaction mean satisfying \eqref{interaction} agrees with trace even without effectiveness. In both dimensions moving purifiers extend the retention and entropy results to pure cell products.
+\end{mainthm}
+
+\goodbreak The classical version concerns equilibrium memory. Let $H_2$ denote binary entropy in bits.
+
+\begin{mainthm}[A classical bit layer]\label{D}
+For rational $0<\xi<1$ a reversible circuit on a line of fair bits has a designated sign $F_i$ per cell with ordinary limiting autocorrelation $c\in(1-\xi,1)$, right-c.e.\ and \ML\ random of degree $0'$. Every strong name of a fixed vector seeing a nonempty finite product of distinct signs computes $K$. All invariant real records computable in probability together are independent of the entire sign layer. Yet the full invariant field contains at least $n[1-H_2(\xi/2)]$ bits of information about any $n$ signs.
+\end{mainthm}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.48\linewidth}p{.23\linewidth}p{.225\linewidth}@{}}
+\toprule
+Data used to predict the pair & Square lattice & Chain\\
+\midrule
+All continuous conserved functions & Agree with trace & Open here\\
+Conserved means satisfying \eqref{interaction} & Agree with trace & Agree with trace\\
+Computable tracial fixed vectors, both norms & Agree with trace & Agree with trace\\
+Full fixed projection of the pair density & Sees the signal & Sees the signal\\
+\bottomrule
+\end{tabular}
+\caption{The signed circuits at the specified preparation. In the third row agreement with trace holds under the finite-preparation and coefficient prescriptions of Section~\ref{charges}. The comparison for general continuous functions uses the geometry of the plane.}\label{tab:scope}
+\end{table}
+
+\subsection{Relation to thermalization and fragmentation}
+The trace benchmark comes from the study of eigenstate thermalization \cite{eth} and periodically driven matter \cite{floquet}. For a circuit perspective see Bertini \cite{bertini}. Several distinctions matter here.
+
+\paragraph{Which ensemble?}
+Mierzejewski, Prelov\v{s}ek and Prosen \cite{current} relate a failed local ensemble to missing current weight. Ilievski and collaborators \cite{iliev,local} describe additional quasilocal charges and completeness in the Heisenberg chain. Fagotti, Mari\'c and Zadnik \cite{semi} study semilocal ensembles on a symmetry-restricted domain. The domain in Theorem~\ref{A} includes all homogeneous states. Doyon \cite[Secs.~5--6, Theorem~6.6]{doyon} gives a conditional thermalization result using pseudolocal flows. Ampelogiannis and Doyon \cite{amp} study frequency and wavelength resolved projections, and Bu\v{c}a \cite[Theorem~3]{buca} develops an eigenoperator description using pseudolocal quantities. A path with state-dependent tangent functionals need not provide continuously evaluable initial constraints. We give a stationary path of our own in Section~\ref{limits}.
+
+\paragraph{Which limit?}
+Shiraishi and Matsumoto \cite[p.~2]{sm} prove undecidability for a family of Hamiltonians, taking a finite-system time average of a spatial mean before the size limit. See also their longer proof \cite{smlong} and Shiraishi's cellular automaton construction \cite{shiraishi}. In 2025 Matsumoto \cite[Secs.~1 and 7]{matsu} studied fixed dynamics with varying inputs. He proves RE-completeness with one distinguished site and EXPSPACE-hardness in a formulation with identical independent inputs. Here one infinite circuit has an ordinary limit on every local test for the designated preparation. Devulapalli, Mooney and Watson \cite{finite} study finite-system prediction, \'Cwikli\'nski \cite{cwik} relates finite-time equilibration to local correlations, and Kapustin and Radamovich \cite{cliff} give thermalization results for Clifford dynamics under additional hypotheses. Sandhu \cite{sandhu} studies undecidability of Gibbs uniqueness for classical equilibrium interactions. Our entropy variational problem has a unique answer throughout.
+
+\paragraph{Where is the memory?}
+Time averaging produces localized integrals in the setting of Chandran et al.~\cite{chandran}. Our use of order is closer to statistical localization in fragmented systems \cite{rak}. Moudgalya and Motrunich \cite{comm} study the common commutant of local gates. Balasubramanian et al.~\cite[Appendix~C]{word} relate sectors and hard dynamics to word problems. Wang et al.~\cite{wang} analyze exponentially slow thermalization under boundary coupling and Nesturov, Tak\'acs and Zadnik \cite{nest} study noncommuting localized constraints. Here a single repeated tick has precisely the required fixed equations. The difficulty persists even when one accepts an arbitrarily small nonzero overlap.
+
+The distinction between a computable decay scale and a hard spectral weight also arises in \cite{spectrum,hidden}. Selection of limits and accuracy guarantees are discussed in \cite{prep,capable}. We use these works for comparison only. Section~\ref{bits} relates the cost of conserved information to earlier results in computable dynamics.

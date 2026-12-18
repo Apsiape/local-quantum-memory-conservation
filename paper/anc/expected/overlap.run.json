@@ -1,0 +1,57 @@
+{
+  "scope": "Finite two-reader toy, all four-letter reference streams. Full interleavings after eliminating free vacancy slides.",
+  "engines": [
+    "literal non-hole word graph with individual R swaps",
+    "abstract signed cut and shuffled placement counts"
+  ],
+  "runs": [
+    {
+      "sites": 14,
+      "components": 48,
+      "simultaneous_starts": 48,
+      "joint_parities": {
+        "0": 21,
+        "3": 21,
+        "2": 3,
+        "1": 3
+      },
+      "explicit_nonhole_visits": 5170420,
+      "weighted_states": 116934708,
+      "largest_explicit_graph": 155704,
+      "agreement": true,
+      "elapsed_s": 56.92
+    },
+    {
+      "sites": 15,
+      "components": 48,
+      "simultaneous_starts": 48,
+      "joint_parities": {
+        "0": 21,
+        "3": 21,
+        "2": 3,
+        "1": 3
+      },
+      "explicit_nonhole_visits": 16245720,
+      "weighted_states": 556639680,
+      "largest_explicit_graph": 461404,
+      "agreement": true,
+      "elapsed_s": 183.3
+    },
+    {
+      "sites": 16,
+      "components": 48,
+      "simultaneous_starts": 48,
+      "joint_parities": {
+        "0": 21,
+        "3": 21,
+        "2": 3,
+        "1": 3
+      },
+      "explicit_nonhole_visits": 46146300,
+      "weighted_states": 2540509492,
+      "largest_explicit_graph": 1308371,
+      "agreement": true,
+      "elapsed_s": 535.78
+    }
+  ]
+}

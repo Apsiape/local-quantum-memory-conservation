@@ -1,0 +1,95 @@
+{
+  "engines": [
+    "packed full circuit with two stacks per bond",
+    "activated cones and signed word scanning"
+  ],
+  "ring": 640,
+  "variables": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        -8
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        1,
+        -16
+      ],
+      [
+        1,
+        16
+      ],
+      [
+        2,
+        -16
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    [
+      0,
+      -16,
+      16,
+      32
+    ]
+  ],
+  "scope": "Formal unitary words on a ring. Only a 16-bit slice of controls and scratch is exhaustive.",
+  "runs": [
+    {
+      "depth": 2,
+      "tested": 65536,
+      "forward": 32768,
+      "inverse": 32768,
+      "literal_word_letters": 104857600,
+      "agreed": true,
+      "elapsed_s": 46.45
+    },
+    {
+      "depth": 5,
+      "tested": 65536,
+      "forward": 32768,
+      "inverse": 32768,
+      "literal_word_letters": 252379136,
+      "agreed": true,
+      "elapsed_s": 109.67
+    },
+    {
+      "depth": 12,
+      "tested": 65536,
+      "forward": 32768,
+      "inverse": 32768,
+      "literal_word_letters": 610336768,
+      "agreed": true,
+      "elapsed_s": 269.35
+    }
+  ]
+}

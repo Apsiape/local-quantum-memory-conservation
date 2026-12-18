@@ -1,0 +1,126 @@
+{
+  "scope": "All periodic occupancy strings through length 11 having at least one hole.",
+  "engines": [
+    "individual labelled left slides",
+    "two-slot moving cut and cyclic subgroup counts"
+  ],
+  "runs": [
+    {
+      "n": 1,
+      "cases": 1,
+      "rounds": 2,
+      "word_counts_by_orbit": {
+        "1": 1
+      },
+      "agreement": true
+    },
+    {
+      "n": 2,
+      "cases": 5,
+      "rounds": 18,
+      "word_counts_by_orbit": {
+        "1": 3,
+        "2": 2
+      },
+      "agreement": true
+    },
+    {
+      "n": 3,
+      "cases": 19,
+      "rounds": 99,
+      "word_counts_by_orbit": {
+        "1": 7,
+        "3": 12
+      },
+      "agreement": true
+    },
+    {
+      "n": 4,
+      "cases": 65,
+      "rounds": 444,
+      "word_counts_by_orbit": {
+        "1": 15,
+        "2": 18,
+        "4": 32
+      },
+      "agreement": true
+    },
+    {
+      "n": 5,
+      "cases": 211,
+      "rounds": 1785,
+      "word_counts_by_orbit": {
+        "1": 31,
+        "5": 180
+      },
+      "agreement": true
+    },
+    {
+      "n": 6,
+      "cases": 665,
+      "rounds": 6714,
+      "word_counts_by_orbit": {
+        "1": 63,
+        "2": 140,
+        "3": 270,
+        "6": 192
+      },
+      "agreement": true
+    },
+    {
+      "n": 7,
+      "cases": 2059,
+      "rounds": 24171,
+      "word_counts_by_orbit": {
+        "1": 127,
+        "7": 1932
+      },
+      "agreement": true
+    },
+    {
+      "n": 8,
+      "cases": 6305,
+      "rounds": 84408,
+      "word_counts_by_orbit": {
+        "1": 255,
+        "2": 1050,
+        "4": 1848,
+        "8": 3152
+      },
+      "agreement": true
+    },
+    {
+      "n": 9,
+      "cases": 19171,
+      "rounds": 288333,
+      "word_counts_by_orbit": {
+        "1": 511,
+        "3": 5880,
+        "9": 12780
+      },
+      "agreement": true
+    },
+    {
+      "n": 10,
+      "cases": 58025,
+      "rounds": 968790,
+      "word_counts_by_orbit": {
+        "1": 1023,
+        "2": 7812,
+        "5": 27990,
+        "10": 21200
+      },
+      "agreement": true
+    },
+    {
+      "n": 11,
+      "cases": 175099,
+      "rounds": 3213903,
+      "word_counts_by_orbit": {
+        "1": 2047,
+        "11": 173052
+      },
+      "agreement": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "engines": [
+    "whole moving rings, packed masks",
+    "fixed ray coordinates, cancelled cones"
+  ],
+  "ring": 256,
+  "speeds": [
+    8,
+    16,
+    16,
+    8,
+    24,
+    24
+  ],
+  "scope": "Finite algebra on signed basis vectors for selected two-site involutions.",
+  "regression": {
+    "trial": 205,
+    "depth": 2,
+    "selected": 0,
+    "spurious_one_pair_sites": [
+      -15
+    ],
+    "nested_commutator_correct": true
+  },
+  "batches": [
+    {
+      "excursion": 1,
+      "counts": {
+        "schedules": 24576,
+        "idle": 2048,
+        "CNOT": 2048,
+        "swap": 2048,
+        "CZ": 2048,
+        "nontrivial_CZ_sign": 512
+      },
+      "one_pair_wrong_results": 0,
+      "verified_state_stream_sha256": "ade74fee849ab99d35e33fb38d1f39563511db6e1ad71e95d2c833162e73b376"
+    },
+    {
+      "excursion": 2,
+      "counts": {
+        "schedules": 24576,
+        "idle": 2048,
+        "CNOT": 2048,
+        "swap": 2048,
+        "CZ": 2048,
+        "nontrivial_CZ_sign": 512
+      },
+      "one_pair_wrong_results": 9,
+      "verified_state_stream_sha256": "7cd4cfc01a1201702443c35b8c3983e757b46df495fad2e4ed28f2a39d5ea810"
+    },
+    {
+      "excursion": 3,
+      "counts": {
+        "schedules": 24576,
+        "idle": 2048,
+        "CNOT": 2048,
+        "swap": 2048,
+        "CZ": 2048,
+        "nontrivial_CZ_sign": 512
+      },
+      "one_pair_wrong_results": 9,
+      "verified_state_stream_sha256": "7cd4cfc01a1201702443c35b8c3983e757b46df495fad2e4ed28f2a39d5ea810"
+    },
+    {
+      "excursion": 4,
+      "counts": {
+        "schedules": 24576,
+        "idle": 2048,
+        "CNOT": 2048,
+        "swap": 2048,
+        "CZ": 2048,
+        "nontrivial_CZ_sign": 512
+      },
+      "one_pair_wrong_results": 20,
+      "verified_state_stream_sha256": "73d677bd3c4950d0eed22eff13a082af63a276e22a8d993b99fabb8cec451ace"
+    }
+  ]
+}
